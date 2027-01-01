@@ -1,0 +1,26 @@
+{
+  "actorSpecification": 1,
+  "name": "sec-edgar-filings-mcp",
+  "title": "SEC EDGAR Filings & XBRL Financials MCP Server",
+  "description": "Zero-proxy official US SEC EDGAR company CIK lookup, 10-K/10-Q/8-K filings fetcher, and US GAAP XBRL financials extractor with YoY deltas and margins exposed as an Apify Actor and HTTP MCP JSON-RPC 2.0 server.",
+  "version": "1.0",
+  "buildTag": "latest",
+  "usesStandbyMode": true,
+  "minMemoryMbytes": 128,
+  "maxMemoryMbytes": 512,
+  "defaultRunOptions": {
+    "build": "latest",
+    "timeoutSecs": 120,
+    "memoryMbytes": 256
+  },
+  "input": "./input_schema.json",
+  "output": "./output_schema.json",
+  "readme": "../USAGE.txt",
+  "webServerMcpPath": "/mcp",
+  "dockerfile": "../Dockerfile",
+  "categories": [
+    "AI",
+    "DEVELOPER_TOOLS",
+    "MCP_SERVERS"
+  ]
+}

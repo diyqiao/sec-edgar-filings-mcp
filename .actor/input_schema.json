@@ -1,0 +1,75 @@
+{
+  "title": "SEC EDGAR Filings MCP Input",
+  "type": "object",
+  "schemaVersion": 1,
+  "properties": {
+    "action": {
+      "title": "Action",
+      "type": "string",
+      "description": "SEC EDGAR operation to execute in batch mode.",
+      "enum": [
+        "search_sec_company",
+        "get_sec_filings",
+        "get_company_xbrl_metrics"
+      ],
+      "default": "get_sec_filings"
+    },
+    "query": {
+      "title": "Company Search Query",
+      "type": "string",
+      "editor": "textfield",
+      "default": "AAPL",
+      "description": "Ticker symbol, company name substring, or CIK digits for search_sec_company."
+    },
+    "tickerOrCik": {
+      "title": "Ticker or CIK",
+      "type": "string",
+      "editor": "textfield",
+      "default": "AAPL",
+      "description": "Stock ticker (e.g. AAPL, MSFT) or numeric SEC CIK (e.g. 0000320193)."
+    },
+    "forms": {
+      "title": "SEC Form Types",
+      "type": "array",
+      "editor": "stringList",
+      "default": [
+        "10-K",
+        "10-Q",
+        "8-K"
+      ],
+      "description": "Optional list of SEC form codes to filter (empty returns all recent filings)."
+    },
+    "metrics": {
+      "title": "XBRL Metrics Filter",
+      "type": "array",
+      "editor": "stringList",
+      "default": [],
+      "description": "Optional subset of metric keys (revenue, net_income, operating_income, assets, liabilities, stockholders_equity, cash_and_equivalents, eps_diluted, operating_cash_flow, long_term_debt)."
+    },
+    "period": {
+      "title": "Reporting Period",
+      "type": "string",
+      "enum": [
+        "annual",
+        "quarterly",
+        "all"
+      ],
+      "default": "annual",
+      "description": "Filter XBRL facts to annual (10-K/20-F/40-F), quarterly (10-Q), or all filings."
+    },
+    "includeItems": {
+      "title": "Include 8-K Item Codes",
+      "type": "boolean",
+      "default": true,
+      "description": "Include reported 8-K item codes on returned filing records."
+    },
+    "maxResults": {
+      "title": "Max Results",
+      "type": "integer",
+      "default": 15,
+      "minimum": 1,
+      "maximum": 100,
+      "description": "Maximum number of companies or filings returned."
+    }
+  }
+}

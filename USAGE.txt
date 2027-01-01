@@ -1,0 +1,31 @@
+SEC EDGAR Filings, Ticker Lookup & XBRL Financials MCP Server
+==============================================================
+
+Zero-proxy Model Context Protocol (MCP) server and Apify Actor written in pure Python 3.12 standard library (zero third-party wheels, zero residential proxies). Uses official US SEC EDGAR public JSON endpoints (data.sec.gov / www.sec.gov) with compliant User-Agent identification and gzip decompression.
+
+Companion research tools:
+- FundingEdge Tools: https://fundingedgetools.com/
+- PolyEdge Tools:    https://polyedgelab.com/
+
+1. Included Tools
+- search_sec_company:       Matches tickers or company names against SEC's official company_tickers.json directory and returns zero-padded 10-digit CIKs.
+- get_sec_filings:          Fetches recent SEC filings (10-K, 10-Q, 8-K, S-1, DEF 14A, etc.) from data.sec.gov/submissions with direct Archive URLs and filing metadata.
+- get_company_xbrl_metrics: Extracts latest and prior US GAAP financial metrics (revenue, net income, operating income, assets, equity, cash, diluted EPS, operating cash flow, long-term debt) plus derived margins and YoY growth from XBRL companyfacts.
+
+2. Dual Runtime Modes
+- Apify Standby MCP Mode (APIFY_META_ORIGIN=STANDBY or MCP_STANDBY_MODE=1):
+  * GET  /health  -> readiness probe (answers x-apify-container-server-readiness-probe with HTTP 200)
+  * POST /mcp     -> JSON-RPC 2.0 (initialize, tools/list, tools/call)
+- Apify Batch Actor Mode (default when APIFY_META_ORIGIN != STANDBY):
+  * Reads INPUT JSON from APIFY_INPUT_JSON, Apify default Key-Value Store, or stdin.
+  * Executes the requested action, writes output to the default dataset, emits Pay-Per-Event charge, and exits 0.
+
+3. Pay-Per-Event Pricing Events (.actor/pay_per_event.json)
+- search-sec-company:       $0.001 / call
+- get-sec-filings:          $0.003 / call
+- get-company-xbrl-metrics: $0.004 / call
+
+4. Local Verification
+- python -m unittest discover -s tests -v
+
+Public SEC filing data only. Not investment advice.

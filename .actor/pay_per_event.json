@@ -1,0 +1,21 @@
+{
+  "pricingModel": "PAY_PER_EVENT",
+  "currency": "USD",
+  "actorChargeEvents": {
+    "search-sec-company": {
+      "eventTitle": "SEC Company & CIK Lookup",
+      "eventDescription": "Searches official SEC company_tickers.json directory by ticker, name, or CIK.",
+      "eventPriceUsd": 0.001
+    },
+    "get-sec-filings": {
+      "eventTitle": "SEC EDGAR Filings Fetch",
+      "eventDescription": "Returns recent 10-K, 10-Q, 8-K, and other SEC filings with direct Archive URLs.",
+      "eventPriceUsd": 0.003
+    },
+    "get-company-xbrl-metrics": {
+      "eventTitle": "SEC XBRL Financial Metrics",
+      "eventDescription": "Extracts latest and prior US GAAP XBRL metrics with YoY deltas and derived ratios.",
+      "eventPriceUsd": 0.004
+    }
+  }
+}

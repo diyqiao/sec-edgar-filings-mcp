@@ -1,0 +1,12 @@
+{
+  "actorOutputSchemaVersion": 1,
+  "title": "SEC EDGAR Filings MCP Output",
+  "description": "Matched SEC companies, recent filing metadata with Archive URLs, and US GAAP XBRL financial metrics saved to the default dataset.",
+  "properties": {
+    "results": {
+      "type": "string",
+      "title": "Results Dataset",
+      "template": "{{links.apiDefaultDatasetUrl}}/items"
+    }
+  }
+}
