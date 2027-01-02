@@ -149,5 +149,49 @@ class TestSecEdgarFilingsMcp(unittest.TestCase):
             engine._pad_cik("abc")
 
 
+class TestDirectoryHandshake(unittest.TestCase):
+    def test_public_metadata_without_charging(self):
+        with patch.object(actor_main, "_charge_ppe_event") as charge:
+            for requested, expected in (("2024-11-05", "2024-11-05"),
+                                        ("2025-03-26", "2025-03-26"),
+                                        ("2025-06-18", "2025-06-18"),
+                                        ("2025-11-25", "2025-11-25"),
+                                        ("unknown", "2025-11-25")):
+                reply = actor_main.handle_jsonrpc({
+                    "jsonrpc": "2.0", "id": 0, "method": "initialize",
+                    "params": {"protocolVersion": requested},
+                })
+                self.assertEqual(reply["result"]["protocolVersion"], expected)
+                self.assertEqual(reply["id"], 0)
+            self.assertEqual(actor_main.handle_jsonrpc(
+                {"jsonrpc": "2.0", "id": 1, "method": "ping"}
+            )["result"], {})
+            charge.assert_not_called()
+
+    def test_http_notification_and_get(self):
+        from http.client import HTTPConnection
+
+        with ThreadingHTTPServer(("127.0.0.1", 0), actor_main.make_handler()) as server:
+            worker = threading.Thread(target=server.serve_forever,
+                                      kwargs={"poll_interval": 0.05}, daemon=True)
+            worker.start()
+            try:
+                conn = HTTPConnection(*server.server_address, timeout=3)
+                self.addCleanup(conn.close)
+                conn.request("POST", "/mcp", json.dumps({
+                    "jsonrpc": "2.0", "method": "notifications/initialized"
+                }), {"Content-Type": "application/json"})
+                result = conn.getresponse()
+                self.assertEqual((result.status, result.read()), (202, b""))
+                conn.request("GET", "/mcp", headers={"Accept": "text/event-stream"})
+                result = conn.getresponse()
+                self.assertEqual(result.status, 405)
+                self.assertEqual(result.getheader("Allow"), "POST")
+                result.read()
+            finally:
+                server.shutdown()
+                worker.join(timeout=2)
+
+
 if __name__ == "__main__":
     unittest.main()
